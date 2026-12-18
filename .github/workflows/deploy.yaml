@@ -1,4 +1,4 @@
-name: 🚀 Deploy to Alibaba Cloud ECS Instance
+name: 🚀 Deploy to VPS
 on:
   push:
     branches:
@@ -47,13 +47,13 @@ jobs:
         with:
           ssh-private-key: ${{ secrets.ECS_PRIVATE_KEY }}
       
-      - name: 🚀 Deploy to ECS
+      - name: 🚀 Deploy to VPS
         run: |
           ssh -o StrictHostKeyChecking=no ${{ vars.ECS_USER }}@${{ vars.ECS_HOST }} "
-            sudo docker pull ${{ vars.DOCKERHUB_USERNAME }}/${{ vars.CONTAINER_NAME }}:latest
-            sudo docker stop ${{ vars.CONTAINER_NAME }} 2>/dev/null || true
-            sudo docker rm ${{ vars.CONTAINER_NAME }} 2>/dev/null || true
-            sudo docker run -d -p ${{ vars.HOST_PORT }}:${{ vars.APP_PORT }} \\
+            docker pull ${{ vars.DOCKERHUB_USERNAME }}/${{ vars.CONTAINER_NAME }}:latest
+            docker stop ${{ vars.CONTAINER_NAME }} 2>/dev/null || true
+            docker rm ${{ vars.CONTAINER_NAME }} 2>/dev/null || true
+            docker run -d -p ${{ vars.HOST_PORT }}:${{ vars.APP_PORT }} \\
               --name ${{ vars.CONTAINER_NAME }} \\
               -e NODE_ENV=production \\
               -e DATABASE_URL=\"${{ secrets.DATABASE_URL }}\" \\
@@ -64,5 +64,5 @@ jobs:
               -e CLOUDINARY_SECRET=\"${{ secrets.CLOUDINARY_SECRET }}\" \\
               -e APP_PORT=\"${{ vars.APP_PORT }}\" \\
               ${{ vars.DOCKERHUB_USERNAME }}/${{ vars.CONTAINER_NAME }}:latest
-            sudo docker image prune -f
+            docker image prune -f
           "

@@ -3,6 +3,11 @@ on:
   push:
     branches:
       - main
+    workflow_dispatch:
+      inputs:
+        reason:
+          description: "Why redeploy?"
+          required: false
   pull_request: {}
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}

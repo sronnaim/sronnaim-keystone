@@ -8,9 +8,9 @@ const { withAuth } = createAuth({
   sessionData: "name email id isAdmin",
   secretField: "password",
 
-  // initFirstItem: {
-  //   fields: ["name", "email", "password"],
-  // },
+  initFirstItem: {
+    fields: ["name", "email", "password"],
+  },
 });
 
 // statelessSessions uses cookies for session tracking
